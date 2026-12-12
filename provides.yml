@@ -1,3 +1,4 @@
+icon: fa-link
 client_tabs:
     jamf_connect:
         view: jamf_connect_tab

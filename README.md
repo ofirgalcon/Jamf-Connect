@@ -17,26 +17,13 @@ Table Schema
 * last_analytics_checkin - VARCHAR(255) - Last analytics checkin
 * last_sign_in - VARCHAR(255) - Last sign in
 * last_license_check - VARCHAR(255) - Last license check
-* password_current - VARCHAR(255) - Password current
-* version - VARCHAR(255) - Application verion
-
-Slack Alerts
-----
-
-The module can send Slack alerts when Jamf Connect password current status changes. Alerts are triggered for:
-
-* Password current status changes (when a password transitions from current to not current, or vice versa)
-
-The module collects data about password expiration warnings and remaining days, but does not currently send Slack alerts for these values.
-
-To enable alerts, add the following to your .env file:
-```bash
-SLACK_ENABLE=true
-SLACK_ORG=your_slack_org_id
-SLACK_CHANNEL=your_slack_channel_id
-SLACK_TOKEN=your_slack_token
-```
-
-See the [Slack Notifications documentation](../../../docs/slack_notifications.md) for more details.
-
-> **Note:** The module expects the Slack helper file to be located at `app/helpers/slack_helper.php` relative to the MunkiReport root directory. If alerts aren't working, verify this file exists and is accessible.
+* password_current - BOOLEAN - Password current
+* version - VARCHAR(255) - Application version
+* expiration_warning_last - TIMESTAMP - Last expiration warning
+* first_run_done - BOOLEAN - First run complete
+* last_certificate_expiration - TIMESTAMP - Last certificate expiration
+* last_totp_notification - TIMESTAMP - Last TOTP notification
+* offline_mfa_setup_success - BOOLEAN - Offline MFA setup success
+* password_expiration_remaining_days - INTEGER - Password expiration remaining days
+* unsent_offline_mfa_events - INTEGER - Unsent offline MFA events
+* user_login_name - VARCHAR(255) - User login name
