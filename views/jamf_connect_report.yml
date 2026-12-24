@@ -1,3 +1,6 @@
 row1:
     jamf_connect_password_current: {  }
+    jamf_connect_login_window: {  }
+    jamf_connect_version_mismatch: {  }
+row2:
     jamf_connect_version: {  }

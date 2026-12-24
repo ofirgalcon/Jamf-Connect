@@ -2,7 +2,7 @@ type: scrollbox
 widget_id: jamf_connect_version-scrollbox-widget
 api_url: /module/jamf_connect/get_list/version
 i18n_title: jamf_connect.widget.version_title
-i18n_tooltip: "JAMF Connect version distribution. version number and count."
+i18n_tooltip: jamf_connect.widget.version_tooltip
 icon: fa-sitemap
 listing_link: /show/listing/jamf_connect/jamf_connect
 search_key: label

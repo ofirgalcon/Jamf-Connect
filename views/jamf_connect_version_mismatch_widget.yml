@@ -1,0 +1,20 @@
+type: button
+widget_id: jamf_connect-version-mismatch-button-widget
+api_url: /module/jamf_connect/get_list/version_mismatch
+i18n_title: jamf_connect.widget.version_mismatch_title
+i18n_tooltip: jamf_connect.widget.version_mismatch_tooltip
+icon: fa-code-fork
+listing_link: /show/listing/jamf_connect/jamf_connect
+buttons:
+  - label: "1"
+    i18n_label: yes
+    class: btn-warning
+    search_component: version_mismatch
+  - label: "0"
+    i18n_label: no
+    class: btn-success
+    search_component: version_match
+  - label: "null"
+    i18n_label: jamf_connect.widget.unknown
+    class: btn-default
+    search_component: version_mismatch_unknown

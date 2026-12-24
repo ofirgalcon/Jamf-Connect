@@ -1,6 +1,5 @@
 i18n_title: jamf_connect.listing.title
 js_link: module/jamf_connect/js/jamf_connect
-# not_null_column: version
 table:
     -   column: machine.computer_name
         i18n_header: listing.computername
@@ -10,37 +9,31 @@ table:
         i18n_header: serial
     -   column: jamf_connect.display_name
         i18n_header: jamf_connect.column.display_name
+    -   column: jamf_connect.account_app
+        i18n_header: jamf_connect.column.account_app
+        formatter: formatJCAccountAppNice
     -   column: jamf_connect.password_current
         i18n_header: jamf_connect.column.password_current
         formatter: formatJCYesNoNice
         filter: password_current
-    -   column: jamf_connect.password_last_changed
-        i18n_header: jamf_connect.column.password_last_changed
-    -   column: jamf_connect.first_name
-        i18n_header: jamf_connect.column.first_name
-    -   column: jamf_connect.last_name
-        i18n_header: jamf_connect.column.last_name
     -   column: jamf_connect.login
         i18n_header: jamf_connect.column.login
     -   column: jamf_connect.last_sign_in
         i18n_header: jamf_connect.column.last_sign_in
+        formatter: timestampToMoment
     -   column: jamf_connect.version
         i18n_header: jamf_connect.column.version
-    # -   column: jamf_connect.expiration_warning_last
-    #     i18n_header: jamf_connect.column.expiration_warning_last
-    -   column: jamf_connect.first_run_done
-        i18n_header: jamf_connect.column.first_run_done
+    -   column: jamf_connect.ssplus_version
+        i18n_header: jamf_connect.column.ssplus_version
+    -   column: jamf_connect.login_plugin_version
+        i18n_header: jamf_connect.column.login_plugin_version
+    -   column: jamf_connect.login_window_enabled
+        i18n_header: jamf_connect.column.login_window_enabled
         formatter: formatJCYesNoNice
-    # -   column: jamf_connect.last_certificate_expiration
-        # i18n_header: jamf_connect.column.last_certificate_expiration
-    # -   column: jamf_connect.last_totp_notification
-        # i18n_header: jamf_connect.column.last_totp_notification
-    # -   column: jamf_connect.offline_mfa_setup_success
-        # i18n_header: jamf_connect.column.offline_mfa_setup_success
-        # formatter: formatJCYesNoNice
-    # -   column: jamf_connect.password_expiration_remaining_days
-        # i18n_header: jamf_connect.column.password_expiration_remaining_days
-    # -   column: jamf_connect.unsent_offline_mfa_events
-        # i18n_header: jamf_connect.column.unsent_offline_mfa_events
-    # -   column: jamf_connect.user_login_name
-        # i18n_header: jamf_connect.column.user_login_name
+        filter: login_window_enabled
+    -   column: jamf_connect.idp_provider
+        i18n_header: jamf_connect.column.idp_provider
+    -   column: jamf_connect.version_mismatch
+        i18n_header: jamf_connect.column.version_mismatch
+        formatter: formatJCYesNoBadNice
+        filter: version_mismatch

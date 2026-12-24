@@ -3,6 +3,7 @@ client_tabs:
     jamf_connect:
         view: jamf_connect_tab
         i18n: jamf_connect.title
+
 listings:
     jamf_connect:
         view: jamf_connect_listing
@@ -16,6 +17,7 @@ widgets:
         view: jamf_connect_password_current_widget
     jamf_connect_version:
         view: jamf_connect_version_widget
-
-
-
+    jamf_connect_login_window:
+        view: jamf_connect_login_window_widget
+    jamf_connect_version_mismatch:
+        view: jamf_connect_version_mismatch_widget

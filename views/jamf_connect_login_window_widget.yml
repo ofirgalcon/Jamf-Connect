@@ -1,0 +1,20 @@
+type: button
+widget_id: jamf_connect-login_window-button-widget
+api_url: /module/jamf_connect/get_list/login_window_enabled
+i18n_title: jamf_connect.widget.login_window_title
+i18n_tooltip: jamf_connect.widget.login_window_tooltip
+icon: fa-sign-in
+listing_link: /show/listing/jamf_connect/jamf_connect
+buttons:
+  - label: "0"
+    i18n_label: no
+    class: btn-warning
+    search_component: login_window_disabled
+  - label: "1"
+    i18n_label: yes
+    class: btn-success
+    search_component: login_window_enabled
+  - label: "null"
+    i18n_label: jamf_connect.widget.unknown
+    class: btn-default
+    search_component: login_window_unknown
