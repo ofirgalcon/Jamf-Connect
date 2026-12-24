@@ -10,7 +10,7 @@ After install or upgrade, run migrations. Client script changes need a new Munki
 Client script
 ----
 
-* `scripts/jamf_connect.sh` — `SCRIPT_VERSION` / header `Version:` (bump when changing behavior)
+* `scripts/jamf_connect.sh` reports `script_version` with each upload (useful to confirm Macs are running the expected collector)
 
 Table Schema
 ----
