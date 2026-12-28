@@ -7,10 +7,22 @@ Supports Jamf Connect 2.x menu bar, JC 3.x login plugin, and Self Service+ with 
 
 After install or upgrade, run migrations. Client script changes need a new MunkiReport client install (or manual copy) to reach Macs.
 
+Installation
+---
+
+Package `ofirgalcon/jamf_connect`. Install the tagged GitHub source into `local/modules/jamf_connect`, or configure Composer to use the GitHub VCS repository explicitly — public Packagist did not resolve this module when last checked, so a plain `composer require ofirgalcon/jamf_connect` may not find it. (Installing into `local/modules` also avoids stock MunkiReport 5's default module search paths, which do not include `vendor/ofirgalcon`.) Add `jamf_connect` to `MODULES` in `.env`, run `php please migrate`, then rebuild/reinstall the MunkiReport client package. Server deploy alone does not update existing Macs. Verify after a check-in with a user logged in on the Mac.
+
 Client script
 ----
 
-* `scripts/jamf_connect.sh` reports `script_version` with each upload (useful to confirm Macs are running the expected collector)
+* `scripts/jamf_connect.sh` includes `script_version` in the local client report only when a Connect component is detected. The server does not store it, so it can verify a single Mac's local report but cannot confirm the expected collector version across the fleet from MunkiReport rows.
+
+Reading the data
+---
+
+- Component detection (Connect app, login plugin, daemon, Self Service+) is separate from identity coverage. A plugin- or daemon-only install can report `account_app=none`; identity and password fields require the eligible console user's own Jamf Connect state plist.
+- `state_present` checks that the state file exists (and is owned as expected); it does not prove its values were read.
+- Self Service+ reports `version_mismatch=0` without a version comparison.
 
 Table Schema
 ----
@@ -31,7 +43,7 @@ Table Schema
 
 ### Inventory
 
-* account_app - VARCHAR - `self_service_plus` | `jamf_connect` | `none` (UI: Self Service+ / Jamf Connect / None)
+* account_app - VARCHAR - `self_service_plus` | `jamf_connect` | `none` (UI: Self Service+ / Jamf Connect / None); component detection only — `none` does not rule out a plugin/daemon-only install (see Reading the data)
 * ssplus_version / login_plugin_version / daemon_version - VARCHAR
 * login_window_enabled / version_mismatch / state_present - BOOLEAN nullable
 * console_user - VARCHAR
